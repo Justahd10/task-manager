@@ -1,0 +1,32 @@
+{
+  "resource": {
+    "baseUrl": "http://localhost:3000/api",
+    "endpoints": {
+      "/tasks": {
+        "GET": {
+          "properties": {
+            "headers": {
+              "Content-Type": "application/json"
+            }
+          },
+          "interceptors": {
+            "req": [],
+            "res": []
+          }
+        },
+        "POST": {
+          "properties": {
+            "method": "POST",
+            "headers": {
+              "Content-Type": "application/json"
+            }
+          },
+          "interceptors": {
+            "req": [],
+            "res": []
+          }
+        }
+      }
+    }
+  }
+}
