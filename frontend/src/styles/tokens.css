@@ -1,0 +1,21 @@
+:root {
+  /* Colors */
+  --color-white-full: #ffff;
+  --color-white-100: #f9fbfc;
+  --color-white-200: #f3f5f9;
+  --color-black-full: black;
+  --color-black-100: #57595b;
+  --color-black-200: #141923;
+  --color-yellow-full: yellow;
+  --color-yellow-100: #e6dcc2;
+  --color-yellow-200: #fdf3dd;
+  --color-yellow-300: #735730;
+  --color-red-full: red;
+  --color-red-100: #fee0df;
+  --color-red-200: #994c56;
+  --color-red-300: #d93634;
+  --color-blue-full: blue;
+  --color-blue-100: #d0efe6;
+  --color-blue-200: #a2c0f3;
+  --color-blue-300: #3e81f5;
+}
