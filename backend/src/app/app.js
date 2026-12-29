@@ -3,7 +3,7 @@ import express from "express";
 
 export class App {
   /** 
-   * @param {AppConfig} param1
+   * @param {import("./type").AppConfig} param1
    */
   constructor({ prefix }) {
     this.express = express();
@@ -15,14 +15,20 @@ export class App {
     this.express.use(this.prefix, routes);
   }
 
-  /** @param {JsonConfig} jsonConfig */
-  setJson(jsonConfig) {
-    this.express.use(express.urlencoded(jsonConfig.urlencodedOptions))
+  /** @param {import("./type").JsonConfig} config */
+  setBodyParser(config) {
+    this.express.use(express.urlencoded(config.urlencodedOptions));
+    this.express.use(express.json(config.jsonOptions));
+  }
+
+  /** @param {import("express").ErrorRequestHandler} handler */
+  setErrorHandler(handler) {
+    this.express.use(handler)
   }
 }
 
 /**
- * @param {AppConfig} param1
+ * @param {import("./type").AppConfig} param1
  * @returns {App}
  */
 export default function createApp({ prefix }) {

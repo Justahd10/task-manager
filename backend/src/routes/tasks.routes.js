@@ -1,6 +1,6 @@
 // @ts-check
 import {
-  validateTaskFormat
+  verifyTaskData
 } from "../middlewares/tasks.middlewares.js";
 import TaskController from "../controller/tasks.controller.js"
 import express from "express";
@@ -21,10 +21,16 @@ export default () => {
       handler: controller.getTasks
     },
     {
+      method: "get",
+      url: "/tasks/:id",
+      middlewares: [],
+      handler: controller.getTaskById
+    },
+    {
       method: "post",
       url: "/tasks",
       middlewares: [
-        validateTaskFormat
+        verifyTaskData
       ],
       handler: controller.createTask
     }

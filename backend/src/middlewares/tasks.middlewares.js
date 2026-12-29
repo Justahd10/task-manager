@@ -1,24 +1,17 @@
 // @ts-check
-import express from "express";
+import ClientSideError from "../exceptions/ClientSideError.js";
 
 /** @type {import("express").RequestHandler} */
-export function validateTaskFormat(req, res, next) {
+export function verifyTaskData(req, res, next) {
   const regex = /^\s*$/;
   const title = req.body?.title;
-  const desc = req.body?.description;
 
-  for (const value of [title, desc]) {
-    if (typeof value !== "string" || regex.test(value)) {
-      return res.status(400).json({
-        errors: {
-          type: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/400",
-          status: 400,
-          code: "INVALID_TASK_FORMAT",
-          items: value
-        }
-      })
-    }
-  }
+  if (typeof title !== "string" || regex.test(title)) {
+    return next(new ClientSideError({
+      code: "TITLE_REQUIRED", 
+      items: title
+    }));
+  };
 
-  return next()
+  return next();
 }
