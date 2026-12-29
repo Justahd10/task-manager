@@ -55,6 +55,19 @@
       }
     }
     ```
+- **Resposta - dados inválidos para criação**
+  - **Status**: `400`
+  - **Estrutura**:
+    ```json
+    {
+      "error": {
+        "type": "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Status/400",
+        "status": 400,
+        "code": "TASK_ID_REQUIRED",
+        "items": "abc"
+      }
+    }
+    ```
 - **Resposta - tarefa não encontrada**
   - **Status**: `404`
   - **Estrutura**:
@@ -104,14 +117,13 @@
       "error": {
         "type": "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Status/400",
         "status": 400,
-        "code": "abc",
+        "code": "TITLE_REQUERID",
         "items": "abc"
       }
     }
     ```
 - **Observações**: 
   - `priority` pode ter somente os valores `high`, `medium` e `low` 
-  - Para status code `400` o valor de `error.code` será `TITLE_REQUERID` ou `DESCRIPTION_REQUERID`
 
 #### PUT
 
@@ -151,7 +163,7 @@
       "error": {
         "type": "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Status/400",
         "status": 400,
-        "code": "abc",
+        "code": "TITLE_REQUERID",
         "items": "abc"
       }
     }
@@ -168,8 +180,6 @@
         "items": "abc"
       }
     }
-- **Observações**: 
-  - Para status code `400` o valor de `error.code` será `TITLE_REQUERID` ou `DESCRIPTION_REQUERID`
 
 #### DELETE
 
