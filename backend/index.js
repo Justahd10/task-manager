@@ -1,16 +1,15 @@
 // @ts-check
 import createServer from "./src/server.js";
-import createApp from "./src/app.js";
+import createApp from "./src/app/app.js";
 import tasksRoutes from "./src/routes/tasks.routes.js";
+import globalMiddlewares from "./src/middlewares/global.middlewares.js";
 
-/**
- * @type {import("./src/app.js").AppConfig}
- */
-const appConfig = {
-  routes: [...tasksRoutes()]
-}
+const app = createApp({
+  prefix: "/api"
+});
 
-const app = createApp(appConfig)
+app.setRoutes(globalMiddlewares());
+app.setRoutes(tasksRoutes());
 
 if (process.env.PORT && process.env.HOST) {
   const server = createServer({

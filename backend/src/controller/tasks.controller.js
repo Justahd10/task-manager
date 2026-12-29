@@ -21,4 +21,11 @@ export default class TaskController {
       ]
     });
   }
+
+  /** @type {import("express").RequestHandler} */
+  createTask(req, res, next) {
+    return res.status(201).json({
+      taskId: 123
+    })
+  }
 }

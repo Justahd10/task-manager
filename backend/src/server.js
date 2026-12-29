@@ -16,9 +16,9 @@ class Server {
     this.server = null;
   }
 
-  /** @param {import("express").Application} app  */
+  /** @param {import("./app/app").App} app  */
   run(app) {
-    this.server = app.listen(Number(this.port), this.host, (error) => {
+    this.server = app.express.listen(Number(this.port), this.host, (error) => {
       if (error) {
         console.error("Error on start server:", error);
         process.exit(1);
