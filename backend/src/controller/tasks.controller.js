@@ -9,7 +9,7 @@ export default class TaskController {
   /** @type {import("express").RequestHandler} */
   getTasks(req, res, next) {
     return res.status(200).json({
-      taskData: [
+      tasks: [
         {
           title: "Tarefa 1",
           description: "Descrição da tarefa 1"
