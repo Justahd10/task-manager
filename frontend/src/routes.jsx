@@ -3,6 +3,7 @@ import { createBrowserRouter } from "react-router";
 // Pages...
 
 // Layouts...
+import Header from "./components/layout/Header/Header";
 
 // Contexts...
 
@@ -10,7 +11,7 @@ const router = createBrowserRouter(
   [
     {
       path: "/home",
-      element: <h1>Frontend Template</h1>
+      element: <Header label="TaskFlow" />
     }
   ],
   {

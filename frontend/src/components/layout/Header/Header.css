@@ -1,0 +1,22 @@
+.layout-header-container {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  height: fit-content;
+  width: var(--width-full);
+  padding: var(--spacing-2) var(--spacing-1) var(--spacing-2) var(--spacing-1);
+  box-shadow: var(--box-shadow-1);
+  background-color: var(--color-white-100);
+}
+
+.layout-header-container > div {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-left: var(--spacing-3);
+}
+
+.layout-header-container > div > svg {
+  width: var(--width-1);
+}
