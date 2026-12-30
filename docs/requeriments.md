@@ -9,7 +9,7 @@
 
 # Regras de negócio
 
-- **RN01 (RF01, RF03)**: O título da tarefa é obrigatório e não pode ser vazio ou conter apenas espaços em branco (definir um limite máximo de caracteres, por exemplo, 100 ou 120, ajuda a evitar quebras de layout). Cada tarefa deve ter um título único, podendo a descrição ser repetida.
+- **RN01 (RF01, RF03)**: O título da tarefa é obrigatório e não pode ser vazio ou conter apenas espaços em branco (definir um limite máximo de caracteres, por exemplo, 100 ou 120, ajuda a evitar quebras de layout).
 - **RN02 (RF01)**: Toda nova tarefa começa automaticamente com status inicial pendente (ou não concluída) e registra a data/hora de criação.
 - **RN03 (RF04)**: Marcar uma tarefa como concluída deve atualizar seu estado (e, se houver campo de conclusão, registrar a data/hora em que foi concluída). Desmarcar deve devolvê-la ao estado pendente.
 - **RN04 (RF05)**: A exclusão de uma tarefa deve exigir confirmação (ou exibir feedback claro) para evitar cliques acidentais, e remover o registro do banco de dados / estado persistido.
