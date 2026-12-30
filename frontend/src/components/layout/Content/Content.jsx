@@ -1,5 +1,22 @@
 import "./Content.css";
+import { Outlet } from "react-router";
 
-export default function Content() {
+/**
+ * @typedef {object} ContentProps
+ * @property {string} title
+ * @property {string} desc
+ */
+
+/** @param {ContentProps} props */
+export default function Content({ title, desc }) {
   
+  return (
+    <div className="layout-content-container">
+      <div>
+        <h2>{title}</h2>
+        <p>{desc}</p>
+      </div>
+      <Outlet />
+    </div>
+  )
 }
