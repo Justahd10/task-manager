@@ -1,5 +1,4 @@
 // @ts-check
-
 import { useMutation, useQuery } from "@tanstack/react-query";
 import request, { handleReqResult } from "../index.js";
 
@@ -14,11 +13,9 @@ import request, { handleReqResult } from "../index.js";
 /** @typedef {"high" | "medium" | "low"} TaskPriority */
 
 /**
- * @param {"completed" | "pending" } [status]
- * @param {TaskPriority} [priority]
- * @param {string} [text]
+ * @param {[string, string][]} [params]
  */
-export function useGetTasks(status, priority, text) {
+export function useGetTasks(params = []) {
   return useQuery({
     queryKey: ["tasks"],
     queryFn: async () => {
@@ -28,9 +25,7 @@ export function useGetTasks(status, priority, text) {
         url: "/tasks",
         details: {
           reqProps: {},
-          qParams: {
-
-          }
+          qParams: params
         }
       });
 
@@ -56,7 +51,7 @@ export function useCreateTask() {
               priority: taskData.priority
             }
           },
-          qParams: {}
+          qParams: []
         }
       });
 

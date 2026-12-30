@@ -1,3 +1,5 @@
+// @ts-check
+
 /**
  * @typedef {object} ResultErrorInterface
  * @property {string} type
@@ -18,7 +20,7 @@
  * @property {string} url
  * @property {"GET" | "POST" | "PATCH" | "DELETE"} method
  * @property {string} service
- * @property {{reqProps: object, qParams: object}} details
+ * @property {{reqProps: object, qParams: [string, string][]}} details
  */
 
 /**
