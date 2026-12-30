@@ -1,11 +1,14 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
 :root {
   /* Colors */
   --color-white-full: #ffff;
   --color-white-100: #f9fbfc;
   --color-white-200: #f3f5f9;
   --color-black-full: black;
-  --color-black-100: #57595b;
-  --color-black-200: #141923;
+  --color-black-100: #141923;
+  --color-gray-100: #bab6b6;
+  --color-gray-200: #57595b;
   --color-yellow-full: yellow;
   --color-yellow-100: #e6dcc2;
   --color-yellow-200: #fdf3dd;
@@ -18,4 +21,23 @@
   --color-blue-100: #d0efe6;
   --color-blue-200: #a2c0f3;
   --color-blue-300: #3e81f5;
+
+  /* Spacing */
+  --spacing-1: 5px;
+  --spacing-2: 10px;
+  --spacing-3: 50px;
+
+  /* Font Size */
+  --font-size-1: 16px;
+  --font-size-2: 32px;
+
+  /* Font Family */
+  --font-family-1: Inter, sans-serif;
+
+  /* Dimensions */
+  --width-full: 100%;
+  --width-1: 50px;
+
+  /* Box Shadow */
+  --box-shadow-1: 0 0 5px var(--color-gray-100);
 }
