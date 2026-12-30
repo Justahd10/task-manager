@@ -55,6 +55,10 @@ body {
 }
 
 h1 {
+  font-size: var(--font-size-3);
+}
+
+h2 {
   font-size: var(--font-size-2);
 }
 
