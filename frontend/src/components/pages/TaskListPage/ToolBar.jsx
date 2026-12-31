@@ -1,74 +1,118 @@
+import Button from "../../common/Button/Button";
 import Input from "../../common/Input/Input";
 import Select from "../../common/Select/Select";
 import Icon from "../../common/Icon/Icon";
-import { useReducer } from "react";
+import useFilterItemValue from "../../../hooks/useFilterItemValue";
+import { useFilters } from "../../../contexts/FiltersContext";
 import "./ToolBar.css";
 
-export default function ToolBar() {
-  const [filters, dispatch] = useReducer(filtersReducer, []);
+function ToolBarRoot({ children }) {
+  return <aside className="toolbar-container">{children}</aside>;
+}
+
+function SearchField() {
+  const { currentValue, dispatch } = useFilterItemValue("search");
 
   return (
-    <aside className="toolbar-container">
-      <Input
-        type="text"
-        className="text-search"
-        onChange={(e) =>
-          dispatch({
-            type: "SEARCH",
-            value: e.target.value,
-          })
-        }
-      />
-      <Select
-        className="status-select"
-        onChange={(e) =>
-          dispatch({
-            type: "STATUS",
-            value: e.target.value,
-          })
-        }
-      >
-        <option value="pending">Pendente</option>
-        <option value="completed">Completada</option>
-      </Select>
-      <Select
-        className="priority-select"
-        onChange={(e) =>
-          dispatch({
-            type: "PRIORITY",
-            value: e.target.value,
-          })
-        }
-      >
-        <option value="high">Alta</option>
-        <option value="medium">Média</option>
-        <option value="low">Baixa</option>
-      </Select>
-    </aside>
+    <Input
+      type="text"
+      className="text-search"
+      placeholder="Buscar por título ou descrição"
+      onChange={(e) =>
+        dispatch({
+          type: "SEARCH",
+          value: e.target.value,
+        })
+      }
+      value={currentValue}
+    >
+      <Icon name="search" />
+    </Input>
   );
 }
 
-function filtersReducer(state, action) {
-  const stateCopy = structuredClone(state);
+/** @param {object} options */
+function StatusSelect({ options }) {
+  const { dispatch, currentValue } = useFilterItemValue("status");
 
-  /** @param {"search" | "status" | "priority"} name */
-  function removeParam(name) {
-    stateCopy.filter((item) => item[0] !== name);
-  }
-
-  switch (action.type) {
-    case "SEARCH":
-      removeParam("search");
-      stateCopy.push(["search", action.value]);
-
-    case "STATUS":
-      removeParam("status");
-      stateCopy.push(["status", action.value]);
-
-    case "PRIORITY":
-      removeParam("priority");
-      stateCopy.push(["priority", action.vaue]);
-  }
-
-  return stateCopy;
+  return (
+    <Select
+      className="status-select"
+      onChange={(e) =>
+        dispatch({
+          type: "STATUS",
+          value: e.target.value,
+        })
+      }
+      value={currentValue}
+    >
+      {options.map((option, n) => (
+        <option key={n} value={option.value}>
+          {option.name}
+        </option>
+      ))}
+    </Select>
+  );
 }
+
+/** @param {object} options */
+function PrioritySelect({ options }) {
+  const { dispatch, currentValue } = useFilterItemValue("priority");
+
+  return (
+    <Select
+      className="priority-select"
+      onChange={(e) =>
+        dispatch({
+          type: "PRIORITY",
+          value: e.target.value,
+        })
+      }
+      value={currentValue}
+    >
+      {options.map((option, n) => (
+        <option key={n} value={option.value}>
+          {option.name}
+        </option>
+      ))}
+    </Select>
+  );
+}
+
+function ResetButton() {
+  const { dispatch } = useFilters();
+
+  return (
+    <Button className="refresh-btn"
+      variant="primary"
+      type="button"
+      onClick={() => dispatch({ type: "REFRESH" })}
+    >
+      <Icon name="refresh" />
+    </Button>
+  )
+}
+
+function ApplyButton() {
+  const { filters } = useFilters();
+  // SearchCOntext...
+
+  return (
+    <Button className="apply-filter-btn"
+      variant="primary"
+      type="button"
+      onClick={() => console.log("filters applied:", filters)}
+    >
+      <span>Aplicar</span>
+    </Button>
+  )
+}
+
+export default {
+  Root: ToolBarRoot,
+  SearchField,
+  StatusSelect,
+  PrioritySelect,
+  ResetButton,
+  ApplyButton
+};

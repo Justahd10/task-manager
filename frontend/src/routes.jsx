@@ -1,26 +1,34 @@
 import { createBrowserRouter } from "react-router";
 
 // Pages...
+import TaskListPage from "./components/pages/TaskListPage/TaskListPage";
 
-// Layouts...
 import Header from "./components/layout/Header/Header";
 import Content from "./components/layout/Content/Content";
 
-// Contexts...
+import { FiltersProvider } from "./contexts/FiltersContext";
+import { DrawerProvider } from "./contexts/DrawerContext";
 
 const router = createBrowserRouter(
   [
     {
       path: "/tarefas",
       element: (
-        <>
-          <Header label="TaskFlow" />
-          <Content 
-            title="Minhas tarefas"
-            desc="Liste e gerencie suas tarefas"
-          />
-        </>
-      )
+        <DrawerProvider>
+          <FiltersProvider>
+            <Header label="TaskFlow" />
+            <Content
+              title="Minhas tarefas"
+              desc="Liste e gerencie suas tarefas"
+            />
+          </FiltersProvider>
+        </DrawerProvider>
+      ),
+      children: [
+        {
+          index: true, element: <TaskListPage />
+        }
+      ]
     }
   ],
   {

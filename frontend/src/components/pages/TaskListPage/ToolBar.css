@@ -1,0 +1,120 @@
+.toolbar-container {
+  display: flex;
+  align-items: center;
+  width: 80%;
+  gap: var(--spacing-3);
+  align-self: center;
+  padding: var(--spacing-2);
+  border: var(--toolbar-border);
+  border-radius: var(--radius-1);
+  box-shadow: var(--box-shadow-1);
+  background-color: var(--color-white-full);
+}
+
+.text-search {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  max-width: var(--width-3);
+  height: var(--height-1);
+  border-radius: var(--radius-1);
+  border: var(--toolbar-item-border);
+  padding-left: var(--spacing-1);
+  background-color: var(--color-white-full);
+}
+
+.text-search input {
+  flex: 1;
+  padding: 0;
+  min-width: 0;
+  height: var(--height-full);
+  border: none;
+  border-radius: var(--radius-1);
+  font-family: var(--font-family-1);
+  font-size: var(--font-size-1);
+  background: transparent;
+}
+
+.text-search input:focus {
+  outline: none;
+}
+
+.text-search svg {
+  fill: var(--color-gray-300);
+  width: var(--width-1);
+}
+
+.status-select,
+.priority-select {
+  display: flex;
+  flex-direction: column;
+  width: var(--width-full);
+  height: var(--height-1);
+}
+
+.status-select select,
+.priority-select select {
+  width: var(--width-full);
+  height: var(--height-full);
+  font-family: var(--font-family-1);
+  font-size: var(--font-size-1);
+  border: var(--toolbar-item-border);
+  border-radius: var(--radius-1);
+}
+
+.status-select select:focus,
+.priority-select select:focus {
+  outline: none;
+}
+
+.toolbar-actions {
+  display: flex;
+  justify-content: space-around;
+}
+
+.refresh-btn,
+.apply-filter-btn {
+  display: flex;
+  border: var(--toolbar-item-border);
+  border-radius: var(--radius-2);
+  width: fit-content;
+}
+
+.refresh-btn {
+  padding: var(--spacing-1);
+  background-color: var(--color-white-full);
+}
+
+.refresh-btn:hover {
+  background: var(--color-gray-100);
+}
+
+.refresh-btn svg {
+  fill: var(--color-black-full);
+  width: var(--width-1);
+}
+
+.apply-filter-btn {
+  font-family: var(--font-family-1);
+  font-size: var(--font-size-1);
+  padding: 10px 20px 10px 20px;
+  border-radius: var(--radius-1);
+  background-color: var(--color-blue-300);
+  border: none;
+  color: var(--color-white-full);
+}
+
+.apply-filter-btn:hover {
+  background-color: var(--color-blue-400);
+}
+
+@media (width > 1000px) {
+  .refresh-btn {
+    margin-left: auto;
+  }
+
+  .status-select,
+  .priority-select {
+    width: 200px;
+  }
+}
