@@ -10,24 +10,39 @@ import { useFormContext, useFormState } from "react-hook-form";
 
 /** @param {TextAreaProps} props */
 export default function TextArea({
-  children,
-  className,
   formRegister = false,
   displayError = false,
+  ...props
+}) {
+  if (!formRegister) return <SimpleTextArea {...props} />;
+
+  return <RegisteredTextArea {...props} displayError={displayError} />;
+}
+
+function SimpleTextArea({
+  children,
+  className,
   name,
   onChange,
   ...props
 }) {
-  if (!formRegister) {
-    return (
-      <label name={name} className={className}>
-        <textarea {...props} onChange={onChange}>
-          {children}
-        </textarea>
-      </label>
-    );
-  }
+  return (
+    <label name={name} className={className}>
+      <textarea {...props} onChange={onChange}>
+        {children}
+      </textarea>
+    </label>
+  );
+}
 
+function RegisteredTextArea({
+  displayError,
+  children,
+  className,
+  name,
+  onChange,
+  ...textareaProps
+}) {
   const context = useFormContext();
   const { errors } = useFormState();
   const errMsg = errors[name]?.message;

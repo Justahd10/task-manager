@@ -13,27 +13,43 @@ import { useEffect } from "react";
 
 /** @param {SelectProps} props */
 export default function Select({
-  children,
   formRegister = false,
   displayError = false,
+  ...props
+}) {
+  if (!formRegister) return <SimpleSelect {...props} />;
+
+  return <RegisteredSelect {...props} displayError={displayError} />;
+}
+
+function SimpleSelect({
+  children,
   className,
   name,
   onChange,
   ...selectProps
 }) {
-  if (!formRegister)
-    return (
-      <label className={className}>
-        <select
-          {...selectProps}
-          name={name}
-          onChange={onChange}
-        >
-          {children}
-        </select>
-      </label>
-    );
+  return (
+    <label className={className}>
+      <select
+        {...selectProps}
+        name={name}
+        onChange={onChange}
+      >
+        {children}
+      </select>
+    </label>
+  );
+}
 
+function RegisteredSelect({
+  displayError,
+  children,
+  className,
+  name,
+  onChange,
+  ...selectProps
+}) {
   const { appendFields } = useFormValidation();
   const context = useFormContext();
   const registration = context.register(name);

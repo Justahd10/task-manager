@@ -13,26 +13,40 @@ import { useEffect } from "react";
 
 /** @param {CheckboxProps} props */
 export default function Checkbox({
-  className,
   formRegister = false,
   displayError = false,
+  ...props
+}) {
+  if (!formRegister) return <SimpleCheckbox {...props} />;
+
+  return <RegisteredCheckbox {...props} displayError={displayError} />;
+}
+
+function SimpleCheckbox({
+  className,
   name,
   onChange,
   ...inputProps
 }) {
+  return (
+    <label className={className}>
+      <input
+        type="checkbox"
+        name={name}
+        {...inputProps}
+        onChange={onChange}
+      />
+    </label>
+  );
+}
 
-  if (!formRegister)
-    return (
-      <label className={className}>
-        <input
-          type="checkbox"
-          name={name}
-          {...inputProps}
-          onChange={onChange}
-        />
-      </label>
-    );
-
+function RegisteredCheckbox({
+  displayError,
+  className,
+  name,
+  onChange,
+  ...inputProps
+}) {
   const { appendFields } = useFormValidation();
   const context = useFormContext();
   const { errors } = useFormState();

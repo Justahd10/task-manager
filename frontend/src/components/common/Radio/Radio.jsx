@@ -15,23 +15,36 @@ import { useEffect } from "react";
 export default function Radio({
   formRegister = false,
   displayError = false,
+  ...props
+}) {
+  if (!formRegister) return <SimpleRadio {...props} />;
+
+  return <RegisteredRadio {...props} displayError={displayError} />;
+}
+
+function SimpleRadio({
   name,
   onChange,
   ...inputProps
 }) {
+  return (
+    <label>
+      <input
+        type="radio"
+        name={name}
+        {...inputProps}
+        onChange={onChange}
+      />
+    </label>
+  );
+}
 
-  if (!formRegister)
-    return (
-      <label>
-        <input
-          type="radio"
-          name={name}
-          {...inputProps}
-          onChange={onChange}
-        />
-      </label>
-    );
-
+function RegisteredRadio({
+  displayError,
+  name,
+  onChange,
+  ...inputProps
+}) {
   const context = useFormContext();
   const { errors } = useFormState();
   const errMsg = errors[name]?.message;
