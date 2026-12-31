@@ -2,7 +2,7 @@
 import {
   verifyTaskData
 } from "../middlewares/tasks.middlewares.js";
-import TaskController from "../controller/tasks.controller.js"
+import TaskController from "../controllers/tasks.controller.js"
 import express from "express";
 
 /** 
