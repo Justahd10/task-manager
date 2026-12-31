@@ -7,8 +7,10 @@
   --color-white-200: #f3f5f9;
   --color-black-full: black;
   --color-black-100: #141923;
-  --color-gray-100: #bab6b6;
-  --color-gray-200: #57595b;
+  --color-gray-100: #e7e7e7;
+  --color-gray-200: #bab6b6;
+  --color-gray-300: #8f8f8f;
+  --color-gray-400: #57595b;
   --color-yellow-full: yellow;
   --color-yellow-100: #e6dcc2;
   --color-yellow-200: #fdf3dd;
@@ -21,6 +23,7 @@
   --color-blue-100: #d0efe6;
   --color-blue-200: #a2c0f3;
   --color-blue-300: #3e81f5;
+  --color-blue-400: #3164bd;
 
   /* Spacing */
   --spacing-1: 5px;
@@ -37,13 +40,25 @@
 
   /* Dimensions */
   --width-full: 100%;
-  --width-1: 50px;
+  --width-1: 24px;
+  --width-2: 50px;
+  --width-3: 300px;
+
+  --height-full: 100%;
+  --height-1: 40px;
+
+  /* Border */
+  --radius-full: 9999px;
+  --radius-1: 5px;
+  --radius-2: 10px;
 
   /* Box Shadow */
-  --box-shadow-1: 0 0 5px var(--color-gray-100);
+  --box-shadow-1: 0 0 5px var(--color-gray-200);
 }
 
 /* Components */ 
 :root {
-  --layout-header-border: 1px solid var(--color-gray-100);
+  --layout-header-border: 1px solid var(--color-gray-200);
+  --toolbar-border: 1px solid var(--color-gray-200);
+  --toolbar-item-border: 1px solid var(--color-gray-300)
 }

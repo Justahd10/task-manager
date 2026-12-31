@@ -12,7 +12,7 @@ export default function Content({ title, desc }) {
   
   return (
     <div className="layout-content-container">
-      <div>
+      <div className="page-header">
         <h2>{title}</h2>
         <p>{desc}</p>
       </div>

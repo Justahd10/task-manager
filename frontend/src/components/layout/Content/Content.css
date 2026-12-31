@@ -2,11 +2,11 @@
   grid-area: content;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2);
+  gap: var(--spacing-3);
   background-color: var(--color-white-200);
 }
 
-.layout-content-container div:first-child {
+.layout-content-container .page-header {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-1);
@@ -14,5 +14,5 @@
 }
 
 .layout-content-container div:first-child p {
-  color: var(--color-gray-200);
+  color: var(--color-gray-400);
 }
