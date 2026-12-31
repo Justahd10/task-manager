@@ -9,7 +9,7 @@ async function handleResData(res) {
   try {
     return JSON.parse(textData);
 
-  } catch (err) {
+  } catch {
     return textData
   }
 };
