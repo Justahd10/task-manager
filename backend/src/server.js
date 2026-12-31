@@ -1,13 +1,7 @@
 // @ts-check
-/**
- * @typedef {object} ServerConfig
- * @property {number | string} port
- * @property {string} host
- */
-
 class Server {
 
-  /** @param {ServerConfig} param1 */
+  /** @param {import("./config/type").ServerConfigContent} param1 */
   constructor({ port, host }) {
     this.port = port;
     this.host = host;
@@ -18,7 +12,7 @@ class Server {
 
   /** @param {import("./app/app").App} app  */
   run(app) {
-    this.server = app.express.listen(Number(this.port), this.host, (error) => {
+    this.server = app.express.listen(this.port, this.host, (error) => {
       if (error) {
         console.error("Error on start server:", error);
         process.exit(1);
@@ -43,7 +37,7 @@ class Server {
   }
 }
 
-/** @param {ServerConfig} config */
+/** @param {import("./config/type").ServerConfigContent} config */
 export default function createServer(config) {
   return new Server(config);
 }

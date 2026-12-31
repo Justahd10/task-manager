@@ -4,14 +4,16 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "set PORT=3000 && set \"HOST=localhost\" && nodemon index.js"
+    "dev": "set \"VERSION=dev\" && nodemon index.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "env-schema": "^8.0.2",
     "express": "^5.3.0",
+    "jsonschema": "^1.5.0",
     "pg": "^8.23.1"
   },
   "devDependencies": {

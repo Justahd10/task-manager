@@ -3,7 +3,7 @@ import { Pool } from "pg";
 
 /**
  * @typedef {object} PostgresClientConfig
- * @property {string} port
+ * @property {number} port
  * @property {string} host
  * @property {string} database
  * @property {string} user

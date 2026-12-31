@@ -1,0 +1,16 @@
+{
+  "dev": {
+    "app": {
+      "prefix": "/api",
+      "bodyParser": {
+        "urlencodedOptions": {
+          "extended": true
+        }
+      }
+    },
+    "server": {
+      "port": 3000,
+      "host": "localhost"
+    }
+  }
+}

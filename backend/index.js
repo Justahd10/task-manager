@@ -1,35 +1,28 @@
 // @ts-check
+import setSystemConfig from "./src/startup/config.js";
 import createServer from "./src/server.js";
 import createApp from "./src/app/app.js";
 import tasksRoutes from "./src/routes/tasks.routes.js";
 import globalMiddlewares from "./src/middlewares/global.middlewares.js";
 import errorHandler from "./src/exceptions/error.handler.js";
 
-// Application setting
-const app = createApp({
-  prefix: "/api"
-});
+// System configuration handling
+const version = process.env.VERSION;
 
-app.setBodyParser({
-  urlencodedOptions: {
-    extended: true
-  }
-});
+if (version !== "dev")
+  throw new Error(`Invalid version for system configuration: ${version}`);
+
+const configRegister = setSystemConfig(version)
+
+// Application setting
+const app = createApp(configRegister.config.get("app"));
+
 app.setRoutes(globalMiddlewares());
 app.setRoutes(tasksRoutes());
 app.setErrorHandler(errorHandler);
 
 // Server running
-if (process.env.PORT && process.env.HOST) {
-  const server = createServer({
-    port: process.env.PORT,
-    host: process.env.HOST
-  });
+const server = createServer(configRegister.config.get("server"));
 
-  server.run(app);
-
-  process.on("SIGINT", () => server.close());
-} else {
-  console.error("Missing env injection.");
-  process.exit(1);
-}
+server.run(app);
+process.on("SIGINT", () => server.close());
